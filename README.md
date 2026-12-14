@@ -83,6 +83,17 @@ make build    # build ./bin/zfs-static-csi
 make image    # build the container image
 ```
 
+## Releases
+
+Releases are automatic. Renovate merges minor, patch and digest updates once CI
+passes. release-please keeps a release pull request open for everything merged
+since the last tag and merges it every Monday; the tag it pushes builds
+`ghcr.io/jfroy/zfs-static-csi` for amd64 and arm64, signed with cosign keyless,
+and publishes the Helm chart to `oci://ghcr.io/jfroy/charts/zfs-static-csi`.
+Use conventional commits: `feat` and `fix` (including `fix(deps)` for anything
+that ships in the image or the chart) cut a release, `chore`, `ci` and `docs` do
+not. Run the release-please workflow by hand to release before Monday.
+
 ## Deploy
 
 ### Helm (recommended)
@@ -119,12 +130,12 @@ signing using GitHub Actions OIDC. Verify before installing:
 ```sh
 # Container image
 cosign verify ghcr.io/jfroy/zfs-static-csi:<X.Y.Z> \
-  --certificate-identity-regexp '^https://github.com/jfroy/zfs-static-csi/\.github/workflows/image\.yaml@.*' \
+  --certificate-identity-regexp '^https://github.com/jfroy/zfs-static-csi/\.github/workflows/release\.yaml@.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
 # Helm chart
 cosign verify ghcr.io/jfroy/charts/zfs-static-csi:<X.Y.Z> \
-  --certificate-identity-regexp '^https://github.com/jfroy/zfs-static-csi/\.github/workflows/chart\.yaml@.*' \
+  --certificate-identity-regexp '^https://github.com/jfroy/zfs-static-csi/\.github/workflows/release\.yaml@.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

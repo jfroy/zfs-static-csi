@@ -1,11 +1,8 @@
-# syntax=docker/dockerfile:1.28
-
-ARG GO_VERSION=1.27
-ARG DEBIAN_VERSION=trixie
+# syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # --platform=$BUILDPLATFORM keeps the Go toolchain native; cross-compilation
 # to TARGETARCH is handled by `go build` itself, no QEMU required.
-FROM --platform=$BUILDPLATFORM golang:${GO_VERSION}-${DEBIAN_VERSION} AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS builder
 ARG VERSION=dev
 ARG TARGETOS
 ARG TARGETARCH
@@ -24,6 +21,6 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     -o /out/zfs-static-csi ./cmd/zfs-static-csi
 
 # Driver chroots into /host to use the host's zfs(8); no userspace bundled.
-FROM gcr.io/distroless/static-debian13:latest
+FROM gcr.io/distroless/static-debian13:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
 COPY --from=builder /out/zfs-static-csi /usr/local/bin/zfs-static-csi
 ENTRYPOINT ["/usr/local/bin/zfs-static-csi"]
