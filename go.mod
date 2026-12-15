@@ -1,6 +1,6 @@
 module github.com/jfroy/zfs-static-csi
 
-go 1.27.1
+go 1.27.5
 
 require (
 	github.com/container-storage-interface/spec v1.13.0
