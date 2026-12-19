@@ -7,7 +7,7 @@ require (
 	golang.org/x/sys v0.51.0
 	google.golang.org/grpc v1.86.0
 	k8s.io/klog/v2 v2.140.0
-	k8s.io/mount-utils v0.37.4
+	k8s.io/mount-utils v0.38.0
 )
 
 require (
