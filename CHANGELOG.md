@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.5](https://github.com/jfroy/zfs-static-csi/compare/v0.12.4...v0.12.5) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** pin ghcr.io/jfroy/zfs-static-csi docker tag to ff54443 ([#62](https://github.com/jfroy/zfs-static-csi/issues/62)) ([671f07e](https://github.com/jfroy/zfs-static-csi/commit/671f07ea40155e7e393ee897c509f902ecf35300))
+
 ## [0.12.4](https://github.com/jfroy/zfs-static-csi/compare/v0.12.3...v0.12.4) (2026-12-21)
 
 
