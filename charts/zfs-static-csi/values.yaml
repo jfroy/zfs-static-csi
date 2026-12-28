@@ -5,7 +5,7 @@ image:
   repository: ghcr.io/jfroy/zfs-static-csi
   pullPolicy: IfNotPresent
   # Empty falls back to Chart.AppVersion.
-  tag: ""
+  tag: "@sha256:ff54443b9c2b24f866ff7b195369c32decc948875e4adc396e9d284b21a1d5e1"
 
 driverName: zfs-static-csi.jfroy.github.com
 
