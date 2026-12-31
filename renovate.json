@@ -37,6 +37,16 @@
         "docker/dockerfile"
       ],
       "semanticCommitType": "chore"
+    },
+    {
+      "description": "The chart runs the image of its own version, through Chart.AppVersion",
+      "matchManagers": [
+        "helm-values"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/jfroy/zfs-static-csi"
+      ],
+      "enabled": false
     }
   ]
 }
