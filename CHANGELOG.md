@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.6](https://github.com/jfroy/zfs-static-csi/compare/v0.12.5...v0.12.6) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/jfroy/zfs-static-csi docker digest to b1dd5c8 ([#70](https://github.com/jfroy/zfs-static-csi/issues/70)) ([c283c27](https://github.com/jfroy/zfs-static-csi/commit/c283c27f560c865491ccfd724b06c0ab6dd07415))
+* stop pinning the chart's own image to a digest ([8f810b5](https://github.com/jfroy/zfs-static-csi/commit/8f810b59091a1ca2cca2ca0fb8ab10355e4ad125))
+
 ## [0.12.5](https://github.com/jfroy/zfs-static-csi/compare/v0.12.4...v0.12.5) (2026-12-28)
 
 
